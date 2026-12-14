@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio & CV - Susilawati Mirna Ressa, S.Kom, M.Kom</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styling & Light Luxury Colors -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            luxury: {
+              red: '#6B0D1A',        /* Merah Crimson/Burgundy Rich */
+              redDark: '#4A0812',    /* Merah Gelap Accent */
+              gold: '#B8860B',       /* Metallic Deep Gold */
+              goldLight: '#DAA520',  /* Bright Gold Accent */
+              white: '#FFFFFF',      /* Putih Murni */
+              bgLight: '#FAFAFA',    /* Warm Pearl White / Off-White Background */
+              cardBg: '#FFFFFF',     /* Card Background Putih Clean */
+              textDark: '#1F1113',   /* Text Dark Crimson-Brown Elegansi */
+              textMuted: '#594A4D',  /* Sub-text Soft Neutral */
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Luxury Light Effects */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #996515 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .red-gradient-text {
+      background: linear-gradient(135deg, #6B0D1A 0%, #A31C2E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border-glow {
+      box-shadow: 0 10px 30px -5px rgba(184, 134, 11, 0.2);
+    }
+    .luxury-card-shadow {
+      box-shadow: 0 10px 35px -10px rgba(107, 13, 26, 0.08), 0 2px 10px -2px rgba(0, 0, 0, 0.04);
+    }
+    .glass-card-light {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(184, 134, 11, 0.18);
+    }
+  </style>
+</head>
+<body class="bg-luxury-bgLight text-luxury-textDark font-sans antialiased selection:bg-luxury-red selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-luxury-red border border-luxury-gold text-white px-6 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+    <i class="fa-solid fa-circle-check text-luxury-goldLight"></i>
+    <span id="toast-msg">Teks berhasil disalin!</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-luxury-gold/20 shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="font-serif text-2xl font-bold tracking-wider red-gradient-text">PORTFOLIO.</a>
+      <div class="hidden md:flex space-x-8 text-sm tracking-widest font-semibold uppercase text-luxury-textMuted">
+        <a href="#about" class="hover:text-luxury-red transition">Tentang</a>
+        <a href="#experience" class="hover:text-luxury-red transition">Pengalaman</a>
+        <a href="#projects" class="hover:text-luxury-red transition">Proyek</a>
+        <a href="#skills" class="hover:text-luxury-red transition">Keahlian</a>
+      </div>
+      <button onclick="downloadCV()" class="bg-gradient-to-r from-luxury-red to-luxury-redDark text-white font-semibold px-5 py-2.5 rounded-full hover:shadow-lg hover:shadow-luxury-red/30 transition text-sm flex items-center gap-2 border border-luxury-gold/30">
+        <i class="fa-solid fa-download text-luxury-goldLight"></i> Unduh CV
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero & Profile Section -->
+  <section id="about" class="pt-36 pb-20 px-6 relative overflow-hidden bg-gradient-to-b from-white via-luxury-bgLight to-white">
+    <!-- Light Soft Gold & Crimson Accent Glows -->
+    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-luxury-gold/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 relative z-10">
+      
+      <!-- Profile Picture (Bulat Presisi dengan Frame Gold & Merah) -->
+      <div class="relative group">
+        <div class="absolute -inset-2 bg-gradient-to-r from-luxury-gold via-luxury-red to-luxury-gold rounded-full blur-md opacity-40 group-hover:opacity-75 transition duration-700"></div>
+        <div class="relative w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-luxury-gold gold-border-glow p-1 bg-white">
+          <img src="profil.jpeg" alt="Foto Profil Susilawati Mirna Ressa" class="w-full h-full object-cover rounded-full">
+        </div>
+        <!-- Status Badge -->
+        <span class="absolute bottom-2 right-2 bg-white border border-luxury-gold text-luxury-red text-xs font-bold px-3.5 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> Active Lecturer & Specialist
+        </span>
+      </div>
+
+      <!-- Hero Info -->
+      <div class="flex-1 text-center md:text-left">
+        <div class="inline-block px-4 py-1 rounded-full border border-luxury-gold/40 bg-luxury-gold/10 text-luxury-red text-xs font-bold tracking-widest uppercase mb-4">
+          TEKNIK INFORMATIKA
+        </div>
+        <h1 class="text-3xl md:text-5xl font-serif font-bold text-luxury-textDark leading-tight mb-3">
+          Susilawati Mirna Ressa, <span class="gold-gradient-text">S.Kom, M.Kom</span>
+        </h1>
+        <p class="text-luxury-textMuted text-base md:text-lg mb-6 max-w-xl font-normal leading-relaxed">
+          Dosen & Pakar **Teknik Informatika** yang berfokus pada Rekayasa Perangkat Lunak, *Mobile Development* (Flutter/Android), dan *Software Architecture*.
+        </p>
+        
+        <!-- Quick Contact Buttons -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <button onclick="copyToClipboard('susilawati@ti.ac.id', 'Email disalin!')" class="glass-card-light hover:border-luxury-gold px-4 py-2.5 rounded-xl text-sm font-medium text-luxury-textDark flex items-center gap-2 hover:bg-luxury-gold/10 transition luxury-card-shadow">
+            <i class="fa-regular fa-envelope text-luxury-red"></i> susilawati@ti.ac.id
+          </button>
+          <button onclick="copyToClipboard('+6283337421', 'Nomor WhatsApp disalin!')" class="glass-card-light hover:border-luxury-gold px-4 py-2.5 rounded-xl text-sm font-medium text-luxury-textDark flex items-center gap-2 hover:bg-luxury-gold/10 transition luxury-card-shadow">
+            <i class="fa-brands fa-whatsapp text-emerald-600"></i> +62 82134567890
+          </button>
+          <a href="https://github.com" target="_blank" class="p-2.5 glass-card-light rounded-xl hover:border-luxury-gold text-luxury-red transition luxury-card-shadow">
+            <i class="fa-brands fa-github text-lg"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="p-2.5 glass-card-light rounded-xl hover:border-luxury-gold text-luxury-red transition luxury-card-shadow">
+            <i class="fa-brands fa-linkedin-in text-lg"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Quick Statistics -->
+  <section class="max-w-5xl mx-auto px-6 mb-20">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div class="bg-white p-6 rounded-2xl text-center border-t-4 border-t-luxury-gold luxury-card-shadow border-x border-b border-gray-100">
+        <div class="text-3xl font-serif font-bold gold-gradient-text">M.Kom</div>
+        <div class="text-xs text-luxury-textMuted font-medium mt-1 uppercase tracking-wider">Magister Komputer</div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl text-center border-t-4 border-t-luxury-red luxury-card-shadow border-x border-b border-gray-100">
+        <div class="text-3xl font-serif font-bold red-gradient-text">15+</div>
+        <div class="text-xs text-luxury-textMuted font-medium mt-1 uppercase tracking-wider">Publikasi & Proyek</div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl text-center border-t-4 border-t-luxury-gold luxury-card-shadow border-x border-b border-gray-100">
+        <div class="text-3xl font-serif font-bold gold-gradient-text">5+ Thn</div>
+        <div class="text-xs text-luxury-textMuted font-medium mt-1 uppercase tracking-wider">Pengalaman Akademis</div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl text-center border-t-4 border-t-luxury-red luxury-card-shadow border-x border-b border-gray-100">
+        <div class="text-3xl font-serif font-bold red-gradient-text">Flutter/Dart</div>
+        <div class="text-xs text-luxury-textMuted font-medium mt-1 uppercase tracking-wider">Spesialisasi Utama</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Academic Journey Section -->
+  <section id="experience" class="max-w-5xl mx-auto px-6 mb-24">
+    <div class="flex items-center gap-4 mb-10">
+      <h2 class="text-3xl font-serif font-bold red-gradient-text">Pengalaman & Rekam Jejak</h2>
+      <div class="h-px bg-luxury-gold/30 flex-1"></div>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Experience 1 -->
+      <div class="bg-white p-6 md:p-8 rounded-2xl border-l-4 border-l-luxury-gold luxury-card-shadow border-y border-r border-gray-100 hover:border-l-luxury-red transition">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-xl font-bold text-luxury-textDark">Dosen Pengampu Teknik Informatika</h3>
+            <p class="text-luxury-red font-semibold text-sm">Program Studi Teknik Informatika</p>
+          </div>
+          <span class="text-xs text-luxury-red bg-luxury-red/10 px-3.5 py-1 rounded-full font-semibold border border-luxury-red/20 w-fit">2022 - Sekarang</span>
+        </div>
+        <ul class="list-disc list-inside text-luxury-textMuted text-sm space-y-2 font-normal">
+          <li>Mengampu mata kuliah Pemrograman Berorientasi Objek, Pemrograman Mobile (Flutter/Dart), dan Rekayasa Perangkat Lunak.</li>
+          <li>Membimbing praktikum modul mahasiswa serta riset aplikasi seluler berbasis Android (`com.tcd93.posapp`).</li>
+        </ul>
+      </div>
+
+      <!-- Experience 2 -->
+      <div class="bg-white p-6 md:p-8 rounded-2xl border-l-4 border-l-luxury-red luxury-card-shadow border-y border-r border-gray-100 hover:border-l-luxury-gold transition">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-xl font-bold text-luxury-textDark">Lead Mobile Software Engineer</h3>
+            <p class="text-luxury-gold font-semibold text-sm">Konsultan Solusi Teknologi Informasi</p>
+          </div>
+          <span class="text-xs text-luxury-textMuted bg-gray-100 px-3.5 py-1 rounded-full border border-gray-200 w-fit">2020 - 2022</span>
+        </div>
+        <ul class="list-disc list-inside text-luxury-textMuted text-sm space-y-2 font-normal">
+          <li>Merancang arsitektur aplikasi Point of Sale (POS) cross-platform menggunakan Flutter SDK dan integrasi File Picker.</li>
+          <li>Mengelola alur build Android Gradle, konfigurasi JVM Target, dan stabilitas plugin dependency loader.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Showcase Section -->
+  <section id="projects" class="max-w-5xl mx-auto px-6 mb-24">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl font-serif font-bold red-gradient-text">Portofolio Proyek unggulan</h2>
+        <p class="text-luxury-textMuted text-sm">Karya riset dan pengembangan sistem di bidang Teknik Informatika</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex gap-2">
+        <button onclick="filterProjects('all')" class="px-4 py-1.5 text-xs rounded-full border border-luxury-red bg-luxury-red text-white font-semibold transition" id="btn-all">Semua</button>
+        <button onclick="filterProjects('mobile')" class="px-4 py-1.5 text-xs rounded-full border border-gray-300 text-luxury-textMuted hover:border-luxury-gold transition" id="btn-mobile">Mobile App</button>
+        <button onclick="filterProjects('web')" class="px-4 py-1.5 text-xs rounded-full border border-gray-300 text-luxury-textMuted hover:border-luxury-gold transition" id="btn-web">Web System</button>
+      </div>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div class="grid md:grid-cols-2 gap-6">
+      
+      <!-- Project Card 1 -->
+      <div class="project-card bg-white rounded-2xl overflow-hidden luxury-card-shadow border border-gray-100 group hover:border-luxury-gold transition" data-category="mobile">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=800&q=80" alt="Point of Sale App" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6">
+          <span class="text-[10px] uppercase font-bold text-luxury-gold tracking-widest">Flutter • Dart • Android POS</span>
+          <h3 class="text-xl font-bold text-luxury-textDark mt-1 mb-2">POS Merchant System (`com.tcd93.posapp`)</h3>
+          <p class="text-luxury-textMuted text-sm font-normal mb-4">Aplikasi kasir dan manajemen transaksi seluler modern dengan optimasi Gradle plugin dan pemilihan file multi-format.</p>
+          <button onclick="openModal('POS Merchant System', 'Sistem POS berbasis Flutter yang dirancang untuk performa tinggi di lingkungan Android. Menggunakan modular arsitektur clean-code dan manajemen ketergantungan plugin yang stabil.')" class="text-xs text-luxury-red font-bold flex items-center gap-2 group-hover:translate-x-1 transition">
+            Lihat Rincian Teknis <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="project-card bg-white rounded-2xl overflow-hidden luxury-card-shadow border border-gray-100 group hover:border-luxury-gold transition" data-category="web">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Sistem Informasi Akademik" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+        </div>
+        <div class="p-6">
+          <span class="text-[10px] uppercase font-bold text-luxury-gold tracking-widest">Web • PostgreSQL • Data Analytics</span>
+          <h3 class="text-xl font-bold text-luxury-textDark mt-1 mb-2">Sistem Informasi Modul & Praktikum</h3>
+          <p class="text-luxury-textMuted text-sm font-normal mb-4">Platform repositori modul tugas dan pelaporan data akademis mahasiswa Teknik Informatika yang terstruktur.</p>
+          <button onclick="openModal('Sistem Praktikum TI', 'Aplikasi pengolahan data praktikum yang mendukung manajemen tugas beruntun (Modul 01 hingga 06) serta pembuatan laporan siap cetak secara praktis.')" class="text-xs text-luxury-red font-bold flex items-center gap-2 group-hover:translate-x-1 transition">
+            Lihat Rincian Teknis <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="max-w-5xl mx-auto px-6 mb-24">
+    <div class="flex items-center gap-4 mb-10">
+      <h2 class="text-3xl font-serif font-bold red-gradient-text">Keahlian & Domain Teknologi</h2>
+      <div class="h-px bg-luxury-gold/30 flex-1"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border-t-4 border-t-luxury-red luxury-card-shadow border-x border-b border-gray-100">
+        <h3 class="text-lg font-bold text-luxury-textDark mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-mobile-screen-button text-luxury-gold"></i> Mobile Development
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Flutter SDK</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Dart</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Android Studio</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Gradle Build</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border-t-4 border-t-luxury-gold luxury-card-shadow border-x border-b border-gray-100">
+        <h3 class="text-lg font-bold text-luxury-textDark mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-code text-luxury-gold"></i> Bahasa & Tools
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Java</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Python</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Git & GitHub</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">File Picker</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border-t-4 border-t-luxury-red luxury-card-shadow border-x border-b border-gray-100">
+        <h3 class="text-lg font-bold text-luxury-textDark mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-luxury-gold"></i> Bidang Akademis
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Teknik Informatika</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Software Architecture</span>
+          <span class="bg-luxury-gold/10 text-luxury-red text-xs px-3 py-1.5 rounded-lg border border-luxury-gold/30 font-semibold">Riset & Jurnal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 bg-white py-8 text-center text-luxury-textMuted text-xs">
+    <p>© 2026 Susilawati Mirna Ressa, S.Kom, M.Kom — Teknik Informatika Portfolio.</p>
+  </footer>
+
+  <!-- Modal Popup -->
+  <div id="modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full p-8 rounded-2xl border border-luxury-gold luxury-card-shadow relative animate-fade-in">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-luxury-textMuted hover:text-luxury-red">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <h3 id="modal-title" class="text-2xl font-serif font-bold red-gradient-text mb-4"></h3>
+      <p id="modal-desc" class="text-luxury-textMuted text-sm leading-relaxed mb-6 font-normal"></p>
+      <button onclick="closeModal()" class="bg-luxury-red text-white px-6 py-2 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md">Tutup</button>
+    </div>
+  </div>
+
+  <!-- JavaScript Functions -->
+  <script>
+    // Copy to Clipboard
+    function copyToClipboard(text, message) {
+      navigator.clipboard.writeText(text);
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Print / Download CV Simulation
+    function downloadCV() {
+      window.print();
+    }
+
+    // Modal Control
+    function openModal(title, desc) {
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-desc').innerText = desc;
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    // Filter Projects
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const btnAll = document.getElementById('btn-all');
+      const btnMobile = document.getElementById('btn-mobile');
+      const btnWeb = document.getElementById('btn-web');
+
+      [btnAll, btnMobile, btnWeb].forEach(btn => {
+        btn.classList.remove('bg-luxury-red', 'text-white');
+        btn.classList.add('text-luxury-textMuted');
+      });
+
+      if(category === 'all') {
+        btnAll.classList.add('bg-luxury-red', 'text-white');
+      } else if(category === 'mobile') {
+        btnMobile.classList.add('bg-luxury-red', 'text-white');
+      } else if(category === 'web') {
+        btnWeb.classList.add('bg-luxury-red', 'text-white');
+      }
+
+      cards.forEach(card => {
+        if(category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
